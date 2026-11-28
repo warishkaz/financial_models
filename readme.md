@@ -52,4 +52,4 @@ For educational purposes only. Not financial advice.
 
 ## Contact
 
-<name> · <LinkedIn / email>
+<Tamerlan> · <https://www.linkedin.com/in/tamerlan-mukashev-8103611ab/ / tamerwlan@gmail.com>
