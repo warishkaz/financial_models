@@ -38,6 +38,7 @@ vif = pd.Series([variance_inflation_factor(Xv.values, i) for i in range(1, Xv.sh
 print("VIF:\n", vif.round(2), "\n")
 
 # comparison: in-sample vs out-of-sample
+
 specs = {
     "A: KOSPI only":          ["kospi"],
     "B: original":            ["kospi", "sox", "micron", "usdkrw"],
