@@ -11,7 +11,6 @@ A collection of financial models I build to practice and sharpen my quantitative
 | `option-pricing/` | Black-Scholes, binomial tree, Monte Carlo | Python (NumPy) |
 | `portfolio/` | Mean-variance optimization, VaR | Python (pandas) |
 
-*(Replace with what you actually have.)*
 
 ## Structure
 
