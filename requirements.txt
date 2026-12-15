@@ -2,6 +2,9 @@ numpy
 pandas
 scipy
 matplotlib
+seaborn
+scikit-learn
 statsmodels
+ucimlrepo
 yfinance
 arch

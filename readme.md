@@ -7,7 +7,7 @@ A collection of financial models I build to practice and sharpen my quantitative
 | Model | Description | Tools |
 |-------|-------------|-------|
 | `dcf/` | Discounted cash flow valuation | Python / Excel |
-| `credit-scoring/` | Probability of default model | Python (scikit-learn) |
+| `credit-scoring/` | Probability of default on UCI Taiwan credit cards | Python (statsmodels) |
 | `option-pricing/` | Black-Scholes, binomial tree, Monte Carlo | Python (NumPy) |
 | `portfolio/` | Mean-variance optimization, VaR | Python (pandas) |
 
