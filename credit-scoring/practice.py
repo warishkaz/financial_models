@@ -1,26 +1,33 @@
-"""Taiwan credit-card PD practice.
+"""Run the same PD logit on one credit sample, or on both.
 
-Run from this directory:
+From this directory:
 
-    python practice.py
+    python practice.py            # German Credit, then Taiwan cards
+    python practice.py german
+    python practice.py taiwan
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-from data import build_features, load_credit_cards
+from data import build_features, load_credit_cards, load_german
 from model import fit_logit, score, split_sample
 from plots import save_pd_figures
 
 HERE = Path(__file__).resolve().parent
 
+SAMPLES = {
+    "german": load_german,
+    "taiwan": lambda: build_features(load_credit_cards()),
+}
 
-def main() -> None:
-    frame = load_credit_cards()
-    features, target = build_features(frame)
 
-    print(f"Clients: {len(frame):,}")
+def run(name: str) -> None:
+    features, target = SAMPLES[name]()
+    print(f"\n=== {name} ===")
+    print(f"Rows: {len(target):,}")
     print(f"Default rate: {target.mean():.3f}")
     print(f"Features ({features.shape[1]}): {', '.join(features.columns)}")
 
@@ -33,7 +40,7 @@ def main() -> None:
     print(result.get_margeff(at="overall").summary())
 
     scored = score(result, x_test, y_test)
-    report_dir = HERE / "output" / "taiwan"
+    report_dir = HERE / "output" / name
     save_pd_figures(
         result,
         y_test,
@@ -53,6 +60,16 @@ def main() -> None:
     output.to_csv(output_path, index=False)
     print(f"\nFigures: {report_dir / 'figures'}")
     print(f"Scored test rows: {output_path}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    chosen = (argv if argv is not None else sys.argv[1:]) or list(SAMPLES)
+    unknown = [name for name in chosen if name not in SAMPLES]
+    if unknown:
+        known = ", ".join(SAMPLES)
+        raise SystemExit(f"Unknown sample {unknown[0]!r}. Choose from: {known}")
+    for name in chosen:
+        run(name)
 
 
 if __name__ == "__main__":

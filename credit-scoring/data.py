@@ -1,25 +1,17 @@
-"""Load the UCI Default of Credit Card Clients dataset and a short feature set.
+"""Load a credit sample and turn it into a default flag plus predictors.
 
-UCI id 350. The repository labels the columns X1..X23 and Y. The names below
-are the ones in the original documentation:
+Two UCI files share the same logit:
 
-    X1  limit balance (NT dollar)
-    X2  sex (1 male, 2 female)
-    X3  education (1 graduate, 2 university, 3 high school, 4 other)
-    X4  marriage (1 married, 2 single, 3 other)
-    X5  age
-    X6-X11  repayment status, most recent month first
-    X12-X17 bill statement amount, most recent month first
-    X18-X23 previous payment amount, most recent month first
-    Y   default payment next month (1 yes, 0 no)
-
-Undocumented education codes (0, 5, 6) and marriage code 0 are folded into "other".
+- German Credit (id 144): 1,000 loan applicants. Bad credit is the default.
+- Taiwan credit cards (id 350): 30,000 revolving accounts. A missed payment
+  next month is the default.
 """
 
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
 
-UCI_ID = 350
+GERMAN_UCI_ID = 144
+TAIWAN_UCI_ID = 350
 
 FEATURE_NAMES = [
     "limit_bal",
@@ -48,9 +40,38 @@ FEATURE_NAMES = [
 ]
 
 
+def load_german() -> tuple[pd.DataFrame, pd.Series]:
+    """German Credit design matrix. Categorical fields become dummies.
+
+    UCI codes a good loan as 1 and a bad loan as 2. The target here is 1 for bad.
+    """
+    dataset = fetch_ucirepo(id=GERMAN_UCI_ID)
+    features = pd.get_dummies(dataset.data.features.copy(), drop_first=True, dtype=float)
+    raw = dataset.data.targets.iloc[:, 0]
+    numeric = pd.to_numeric(raw, errors="coerce")
+    codes = set(numeric.dropna().unique())
+    if codes == {1, 2}:
+        target = (numeric == 2).astype(int)
+    elif codes <= {0, 1}:
+        target = numeric.astype(int)
+    else:
+        target = raw.astype(str).str.lower().isin({"bad", "2"}).astype(int)
+    target.name = "default"
+    return features, target
+
+
 def load_credit_cards() -> pd.DataFrame:
-    """Return one row per client, with readable column names and a default flag."""
-    dataset = fetch_ucirepo(id=UCI_ID)
+    """Return one Taiwan card account per row, with readable names and a default flag.
+
+    UCI stores the columns as X1..X23. They are, in order: limit balance,
+    sex (1 male, 2 female), education (1 graduate, 2 university, 3 high school,
+    4 other), marriage (1 married, 2 single, 3 other), age, six repayment
+    statuses (most recent first), six bill amounts, six payment amounts.
+    The target Y is 1 when the account misses a payment next month.
+    Education codes 0, 5, and 6, and marriage code 0, are undocumented and
+    later grouped as "other".
+    """
+    dataset = fetch_ucirepo(id=TAIWAN_UCI_ID)
     frame = dataset.data.features.copy()
     frame.columns = FEATURE_NAMES
     frame["default"] = dataset.data.targets.iloc[:, 0].astype(int).to_numpy()
