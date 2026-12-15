@@ -33,12 +33,13 @@ def main() -> None:
     print(result.get_margeff(at="overall").summary())
 
     scored = score(result, x_test, y_test)
+    report_dir = HERE / "output" / "taiwan"
     save_pd_figures(
         result,
         y_test,
         scored["probability"],
         scored["predicted"],
-        HERE / "figures",
+        report_dir / "figures",
     )
 
     output = pd.DataFrame(
@@ -48,10 +49,10 @@ def main() -> None:
             "pred": scored["predicted"].to_numpy(),
         }
     )
-    output_path = HERE / "taiwan_credit_scored_test.csv"
+    output_path = report_dir / "scored_test.csv"
     output.to_csv(output_path, index=False)
-    print(f"\nFigures: {HERE / 'figures'}")
-    print(f"Scored test rows: {output_path.name}")
+    print(f"\nFigures: {report_dir / 'figures'}")
+    print(f"Scored test rows: {output_path}")
 
 
 if __name__ == "__main__":
