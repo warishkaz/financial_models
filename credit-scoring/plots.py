@@ -76,7 +76,12 @@ def _calibration(fig_dir: Path, actual, score) -> None:
     ax.legend()
     _save(fig, fig_dir, "calibration.png")
 
-
+#confusion matrix = [[TN, FP], [FN, TP]]
+#TN = True Negative, FP = False Positive, FN = False Negative, TP = True Positive
+#precision = TP / (TP + FP)
+#recall = TP / (TP + FN)
+#f1-score = 2 * (precision * recall) / (precision + recall)
+#support = number of instances in the test set
 def _confusion(fig_dir: Path, actual, predicted) -> None:
     fig, ax = plt.subplots(figsize=(5, 4))
     sns.heatmap(
@@ -91,7 +96,16 @@ def _confusion(fig_dir: Path, actual, predicted) -> None:
     ax.set_title("Confusion matrix (threshold 0.5)")
     _save(fig, fig_dir, "confusion_matrix.png")
 
-
+#coefficiencts = coefficients of the logit regression equation
+#const = intercept
+#z-stat = z-score of the coefficient
+#top = top 12 coefficients by absolute value of z-score
+#params = parameters of the logit regression equation
+#params.loc[top] = parameters of the top 12 coefficients
+#params.loc[top].sort_values() = parameters of the top 12 coefficients sorted by value
+#params.loc[top].sort_values().plot(kind="barh", ax=ax) = parameters of the top 12 coefficients sorted by value plotted as a horizontal bar chart
+#ax.set_title("Logit coefficients (largest |z|)") = title of the plot
+#ax.set_xlabel("Coefficient") = x-axis label of the plot
 def _coefficients(fig_dir: Path, result) -> None:
     params = result.params.drop("const", errors="ignore")
     z_stat = params / result.bse.drop("const", errors="ignore")
