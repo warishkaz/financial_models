@@ -1,5 +1,3 @@
-"""Train and score a probability-of-default logit."""
-
 import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import (
