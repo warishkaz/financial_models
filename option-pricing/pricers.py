@@ -179,7 +179,7 @@ def bachelier(
         expected = (strike - forward) * norm.cdf(-d) + std * norm.pdf(d)
     return _as_float(discount * expected)
 
-
+#binomial tree is a technique to price options using a binomial tree
 def binomial_tree(
     spot: float,
     strike: float,
@@ -222,7 +222,7 @@ def binomial_tree(
 
     return _as_float(values[0])
 
-
+#monte carlo method is a technique to simulate the random behavior of a system over time
 def monte_carlo(
     spot: float,
     strike: float,
