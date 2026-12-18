@@ -1,11 +1,7 @@
-"""Run the same PD logit on one credit sample, or on both.
+#PD = probability of default. Logit is logistic regression model. Formula sheets would be available in the project.
+#Run the script with the command: python practice.py german for German Credit sample
+#Run the script with the command: python practice.py taiwan for Taiwan Credit sample
 
-From this directory:
-
-    python practice.py            # German Credit, then Taiwan cards
-    python practice.py german
-    python practice.py taiwan
-"""
 
 import sys
 from pathlib import Path

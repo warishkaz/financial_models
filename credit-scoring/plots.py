@@ -1,5 +1,3 @@
-"""PD report charts: distribution, deciles, ROC, calibration, errors, coefficients."""
-
 from pathlib import Path
 
 import matplotlib.pyplot as plt

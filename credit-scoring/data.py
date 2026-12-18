@@ -1,11 +1,10 @@
-"""Load a credit sample and turn it into a default flag plus predictors.
+#UCI = University of California, Irvine
+#fetch_ucirepo = function to fetch the dataset from UCI
+#Load a credit sample and turn it into a default flag plus predictors.
+#Two UCI files share the same logit:
+#- German Credit (id 144): 1,000 loan applicants. Bad credit is the default.
+#- Taiwan credit cards (id 350): 30,000 revolving accounts. A missed payment next month is the default.
 
-Two UCI files share the same logit:
-
-- German Credit (id 144): 1,000 loan applicants. Bad credit is the default.
-- Taiwan credit cards (id 350): 30,000 revolving accounts. A missed payment
-  next month is the default.
-"""
 
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
